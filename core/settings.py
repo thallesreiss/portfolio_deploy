@@ -26,7 +26,11 @@ SECRET_KEY = 'django-insecure-x&mg9_-g2-vn@r6%0r85ufkkg$7-5535syb=w!gt+9nugolm4#
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    'thallesreiss.pythonanywhere.com',
+    'localhost',
+    '127.0.0.1'
+]
 
 
 # Application definition
@@ -118,6 +122,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
+STATIC_ROOT = '/home/thallesreiss/portfolio_deploy/static'
 
 # Envio de EMAIL
 EMAIL_BACKEND = config('EMAIL_BACKEND', default='django.core.mail.backends.console.EmailBackend')
