@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ projeto.titulo }} | Portfólio{% endblock %}
+
+{% block content %}
+<article class="project-detail">
+    <div class="project-detail__header">
+        <a class="project-detail__back" href="{% url 'lista_projetos' %}">← Voltar para projetos</a>
+        <h1 class="project-detail__title">{{ projeto.titulo }}</h1>
+        <div class="project-detail__meta">{{ projeto.categoria }} · {{ projeto.ano }} · {{ projeto.status }}</div>
+        <div class="project-detail__techs">
+            {% for tech in projeto.tecnologia %}
+                <span class="tech-tag">{{ tech }}</span>
+            {% endfor %}
+        </div>
+    </div>
+
+    <p class="project-detail__description">{{ projeto.descricao }}</p>
+
+    <section class="project-detail__section">
+        <h2 class="project-detail__section-title">Visão geral</h2>
+        <ul class="project-detail__list">
+            <li>Construído com {{ projeto.tecnologia|join:', ' }}</li>
+            <li>Repositório público no GitHub</li>
+            <li>Design responsivo e foco em usabilidade</li>
+        </ul>
+    </section>
+
+    <section class="project-detail__section project-detail__section--actions">
+        <a class="btn btn--primary" href="{{ projeto.github }}" target="_blank" rel="noreferrer">Ver no GitHub</a>
+        {% if projeto.demo %}
+        <a class="btn btn--outline" href="{{ projeto.demo }}" target="_blank" rel="noreferrer">Ver demo</a>
+        {% endif %}
+        <a class="btn btn--outline" href="{% url 'lista_projetos' %}">Voltar</a>
+    </section>
+ </article>
+{% endblock %}

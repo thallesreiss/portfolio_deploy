@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+
+{% block title %}Home | Thalles Reis{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero__content">
+        <p class="hero__eyebrow">Olá, eu sou Thalles Reis</p>
+        <h1 class="hero__title">Cientista de Dados & Engenheiro Civil</h1>
+        <p class="hero__subtitle">Transformo dados em histórias visuais e soluções escaláveis.</p>
+        <p class="hero__description">Este portfólio consolida minha trajetória na interseção entre análise de dados, engenharia civil e desenvolvimento de soluções tecnológicas. Utilizo Python como ferramenta central para extrair insights, automatizar processos e construir aplicações web escaláveis.</p>
+        <div class="hero__actions">
+            <a class="btn btn--primary" href="{% url 'lista_projetos' %}">Ver projetos</a>
+            <a class="btn btn--outline" href="mailto:thalles.reis8@gmail.com">Contato</a>
+        </div>
+    </div>
+</section>
+
+<section class="section section--split">
+    <div>
+        <h2 class="section__title">Sobre mim</h2>
+        <p>
+            Sou engenheiro civil de formação, especialista em Ciência de Dados aplicada ao mercado imobiliário e finanças. Minha jornada me levou além da obra. Hoje, estou focado em transformar grandes volumes de informação em decisões estratégicas que maximizam retorno sobre cada metro quadrado.
+            <br><br>
+            Cruzo bases como ITBI Recife, dados do MCMV, índices FGV (INCC) e até correlações com criptomoedas para responder perguntas que valem dinheiro: 
+            <em>
+                Este terreno vale a pena? Onde construir na RMR? Como o mercado financeiro impacta imóveis?
+            </em>
+            <br><br>
+        Meu perfil é prático, analítico e orientado a resultados. Minhas entregas são concretas: dashboards interativos, mapas de oportunidades, viabilidade econômica e relatórios acionáveis. Tudo construído com SQL (PostgreSQL, BigQuery, Snowflake), Python (pandas, numpy, scipy) e Machine Learning (scikit-learn, PyTorch) — com visualizações em Streamlit, Matplotlib e Seaborn. Sempre com os pés na obra e o olho no negócio.
+            <br>
+        </p>
+    </div>
+    <div class="about-stats">
+        <div class="stat-card">
+            <span class="stat-card__value">3+</span>
+            <p class="stat-card__label">Anos de experiência</p>
+        </div>
+        <div class="stat-card">
+            <span class="stat-card__value">10+</span>
+            <p class="stat-card__label">Projetos concluídos</p>
+        </div>
+        <div class="stat-card">
+            <span class="stat-card__value">100%</span>
+            <p class="stat-card__label">Foco em qualidade</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <h2 class="section__title">Habilidades</h2>
+    <div class="skills">
+        {% for habilidade in habilidades %}
+            <span class="skill-badge">{{ habilidade.nome }}</span>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section">
+    <div class="page-header">
+        <h2 class="page-header__title">Projetos recentes</h2>
+        <p class="page-header__description">Uma seleção de trabalhos que mostram minha abordagem em produção e análise de dados.</p>
+    </div>
+
+    <div class="projects-grid">
+        {% for projeto in projetos %}
+            {% if forloop.counter <= 3 %}
+            <article class="project-card">
+                <div class="project-card__content">
+                    <p class="project-card__eyebrow">Projeto</p>
+                    <h3 class="project-card__title">{{ projeto.titulo }}</h3>
+                    <p class="project-card__description">{{ projeto.descricao }}</p>
+                    <div class="project-card__meta">{{ projeto.categoria }} · {{ projeto.ano }}</div>
+                    <div class="project-card__techs">
+                        {% for tech in tecnologia %}
+                            <span class="tech-tag">{{ tech }}</span>
+                        {% endfor %}
+                    </div>
+                    <div class="project-card__actions">
+                        <a class="btn btn--outline" href="{% url 'detalhes_projeto' id_projeto=projeto.id %}">Ver detalhes</a>
+                        <a class="btn btn--primary" href="{{ projeto.github }}" target="_blank" rel="noreferrer">GitHub</a>
+                        {% if projeto.demo %}
+                        <a class="btn btn--outline" href="{{ projeto.demo }}" target="_blank" rel="noreferrer">Demo</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </article>
+            {% endif %}
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section">
+    <h2 class="section__title">Contato</h2>
+    <div class="contacts">
+        <a class="contact-card" href="mailto:thalles.reis8@gmail.com">
+            <div class="contact-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5L4 8V6l8 5 8-5v2z"></path>
+                </svg>
+            </div>
+            <div class="contact-card__info">
+                <div class="contact-card__label">Email</div>
+                <div class="contact-card__value">thalles.reis8@gmail.com</div>
+            </div>
+        </a>
+
+        <a class="contact-card" href="https://www.linkedin.com/in/thallesreiss/" target="_blank" rel="noreferrer">
+            <div class="contact-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM0.5 8.5H4.5V23H0.5V8.5zM8.5 8.5H12.3V10.4h.05c.53-1 1.83-2.05 3.77-2.05C20.2 8.35 23 10.7 23 15.35V23h-4v-6.75c0-1.61-.03-3.68-2.24-3.68-2.24 0-2.58 1.75-2.58 3.56V23h-4V8.5z"></path>
+                </svg>
+            </div>
+            <div class="contact-card__info">
+                <div class="contact-card__label">LinkedIn</div>
+                <div class="contact-card__value">/thallesreiss</div>
+            </div>
+        </a>
+
+        <a class="contact-card" href="{% url 'lista_projetos' %}">
+            <div class="contact-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zM13 21h8V11h-8v10zm0-18v6h8V3h-8z"></path>
+                </svg>
+            </div>
+            <div class="contact-card__info">
+                <div class="contact-card__label">Portfólio</div>
+                <div class="contact-card__value">Ver projetos</div>
+            </div>
+        </a>
+        <form class="contact-card contact-form" 
+            method="POST" 
+            action="{% url 'home' %}" 
+            novalidate>
+            
+            {% csrf_token %}
+            <div class="contact-form__hero">
+                <div class="contact-form__hero-text">
+                    <h2 class="contact-form__hero-title">Envie sua mensagem</h2>
+                    <p class="contact-form__description">Dúvidas, sugestões ou parcerias? Vamos conversar!</p>
+                </div>
+            </div>
+            
+            {% if messages %}
+                <div class="form-messages">
+                    {% for message in messages %}
+                        <div class="alert alert--{{ message.tags }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            
+            <!-- Nome -->
+            <div class="contact-form__group">
+                {{ form.nome }}
+                {% if form.nome.errors %}
+                    <span class="form-error">{{ form.nome.errors }}</span>
+                {% endif %}
+            </div>
+            
+            <!-- Email -->
+            <div class="contact-form__group">
+                {{ form.email }}
+                {% if form.email.errors %}
+                    <span class="form-error">{{ form.email.errors }}</span>
+                {% endif %}
+            </div>
+            
+            <!-- Assunto -->
+            <div class="contact-form__group">
+                {{ form.assunto }}
+                {% if form.assunto.errors %}
+                    <span class="form-error">{{ form.assunto.errors }}</span>
+                {% endif %}
+            </div>
+            
+            <!-- Mensagem -->
+            <div class="contact-form__group">
+                {{ form.mensagem }}
+                {% if form.mensagem.errors %}
+                    <span class="form-error">{{ form.mensagem.errors }}</span>
+                {% endif %}
+            </div>
+            <div class="contact-form__group">
+                {{ form.captcha }}
+                {% if form.captcha.errors %}
+                    <span class="form-error">{{ form.captcha.errors }}</span>
+                {% endif %}
+            </div>
+            <button type="submit" class="btn btn--primary">Enviar</button>
+            
+        </form>
+    </div>
+</section>
+{% endblock %}
